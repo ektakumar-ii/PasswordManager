@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Password Vault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============ SETUP SCREEN (first-time use) ============ -->
+    <section id="setupScreen" class="screen hidden">
+        <div class="card">
+            <div class="logo">🔐</div>
+            <h1>Create Master Password</h1>
+            <p class="subtitle">This password protects everything. <strong>It cannot be recovered</strong> if forgotten.</p>
+
+            <input type="password" id="setupPassword" placeholder="Master password (min 8 chars)" autocomplete="new-password">
+            <input type="password" id="setupConfirm" placeholder="Confirm master password" autocomplete="new-password">
+
+            <div class="strength-meter">
+                <div id="strengthBar" class="strength-bar"></div>
+            </div>
+            <p id="strengthText" class="strength-text"></p>
+
+            <button id="setupBtn" class="btn-primary">Create Vault</button>
+            <p id="setupError" class="error-msg"></p>
+        </div>
+    </section>
+
+    <!-- ============ LOGIN SCREEN ============ -->
+    <section id="loginScreen" class="screen hidden">
+        <div class="card">
+            <div class="logo">🔐</div>
+            <h1>Unlock Vault</h1>
+            <p class="subtitle">Enter your master password</p>
+
+            <input type="password" id="loginPassword" placeholder="Master password" autocomplete="current-password">
+
+            <button id="loginBtn" class="btn-primary">Unlock</button>
+            <p id="loginError" class="error-msg"></p>
+
+            <button id="resetBtn" class="btn-text">Reset vault (deletes everything)</button>
+        </div>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section id="dashboard" class="screen hidden">
+        <header class="topbar">
+            <div class="brand">
+                <span class="logo-small">🔐</span>
+                <h2>Password Vault</h2>
+            </div>
+            <div class="topbar-actions">
+                <input type="search" id="searchInput" placeholder="🔍 Search...">
+                <button id="logoutBtn" class="btn-icon" title="Logout">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <!-- Add credential form -->
+            <div class="add-form card">
+                <h3>Add New Credential</h3>
+                <div class="form-grid">
+                    <input type="text" id="newSite" placeholder="Website name (e.g. github.com)">
+                    <input type="text" id="newUser" placeholder="Username or email" autocomplete="off">
+                    <div class="password-input-wrap">
+                        <input type="password" id="newPass" placeholder="Password" autocomplete="off">
+                        <button id="generatePassBtn" class="btn-mini" title="Generate strong password">⚡</button>
+                    </div>
+                    <button id="addBtn" class="btn-primary">+ Add</button>
+                </div>
+                <p id="addError" class="error-msg"></p>
+            </div>
+
+            <!-- Credentials list -->
+            <div class="credentials-section">
+                <h3 id="credCount">Your Credentials</h3>
+                <div id="credentialsList" class="credentials-grid"></div>
+                <p id="emptyState" class="empty-state hidden">
+                    No credentials yet. Add your first one above! 🚀
+                </p>
+                <p id="noResults" class="empty-state hidden">
+                    No matches found. 🔍
+                </p>
+            </div>
+        </main>
+    </section>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
